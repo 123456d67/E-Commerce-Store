@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🛍️ ShopHub</h1>
+            <div class="header-actions">
+                <input type="text" id="searchInput" placeholder="Search products...">
+                <button id="cartBtn" class="cart-btn">
+                    🛒 Cart <span id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <aside class="filters">
+            <h2>Filters</h2>
+            
+            <div class="filter-group">
+                <h3>Category</h3>
+                <label><input type="checkbox" value="electronics" class="category-filter"> Electronics</label>
+                <label><input type="checkbox" value="clothing" class="category-filter"> Clothing</label>
+                <label><input type="checkbox" value="books" class="category-filter"> Books</label>
+                <label><input type="checkbox" value="home" class="category-filter"> Home & Garden</label>
+            </div>
+
+            <div class="filter-group">
+                <h3>Price Range</h3>
+                <input type="range" id="priceRange" min="0" max="1000" value="1000">
+                <span>Max: $<span id="priceValue">1000</span></span>
+            </div>
+
+            <div class="filter-group">
+                <h3>Rating</h3>
+                <label><input type="radio" name="rating" value="0" checked> All</label>
+                <label><input type="radio" name="rating" value="4"> 4★ & above</label>
+                <label><input type="radio" name="rating" value="3"> 3★ & above</label>
+            </div>
+
+            <button id="resetFilters">Reset Filters</button>
+        </aside>
+
+        <section class="products-section">
+            <div id="productsGrid" class="products-grid"></div>
+        </section>
+    </main>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Shopping Cart</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <h3>Total: $<span id="cartTotal">0.00</span></h3>
+                <button id="checkoutBtn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
